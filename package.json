@@ -1,0 +1,39 @@
+{
+  "name": "aiconnect-bank",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A mock mobile bank whose assistant runs on the visitor's own AI account, with passkey-confirmed transfers. Built on TensorPass AI Connect.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node --watch server/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"server/**/*.test.ts\"",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "@tensorpass/aiconnect": "^0.1.26",
+    "@tensorpass/aiconnect-react": "^0.1.26",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
